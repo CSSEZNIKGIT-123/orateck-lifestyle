@@ -365,7 +365,10 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen" style={{
+      background: 'radial-gradient(1000px 420px at 110% -10%, rgba(186,230,253,.52), transparent 60%), radial-gradient(900px 420px at -10% -10%, rgba(224,242,254,.86), transparent 62%), linear-gradient(180deg, #f6fdff, #eaf8ff 55%, #d8f0fb)',
+      backgroundAttachment: 'fixed'
+    }}>
       <Head>
         <title>Roll Paper | Premium Label Solutions</title>
         <meta name="description" content="Premium quality roll paper for all your printing needs" />
@@ -373,12 +376,15 @@ export default function Home() {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      {/* Header */}
-      <header className="bg-[#0a1628] border-b border-[#1a2d4a] shadow-sm sticky top-0 z-50">
+      {/* Header - Light blue business theme */}
+      <header className="border-b sticky top-0 z-50" style={{
+        background: 'linear-gradient(180deg, rgba(255,255,255,.94), rgba(240,249,255,.74))',
+        borderColor: 'rgba(14,116,144,.18)'
+      }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm flex-shrink-0 border border-gray-200 overflow-hidden">
+              <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm flex-shrink-0 border overflow-hidden" style={{ borderColor: 'rgba(125,211,252,.50)' }}>
                 <img
                   src="/images/sezniklogo.avif"
                   alt="Company Logo"
@@ -386,18 +392,22 @@ export default function Home() {
                 />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
+                <h1 className="text-xl font-bold" style={{ fontFamily: "'Inter', sans-serif", color: '#102a43' }}>
                   Roll Papers
                 </h1>
-                <p className="text-[10px] text-[#9fb3c8] hidden xs:block" style={{ fontFamily: "'Inter', sans-serif" }}>Premium Label Solutions</p>
+                <p className="text-[10px] hidden xs:block" style={{ fontFamily: "'Inter', sans-serif", color: '#486986' }}>Premium Label Solutions</p>
               </div>
             </div>
-            {/* WhatsApp Button - Hide text on mobile */}
+            {/* WhatsApp Button */}
             <a
               href="https://wa.me/918000000000"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 sm:px-4 py-2 bg-[#25D366] text-white rounded-full text-sm font-medium hover:shadow-lg transition-all duration-300 transform hover:scale-105 whitespace-nowrap flex items-center gap-1 sm:gap-2"
+              className="px-3 sm:px-4 py-2 rounded-full text-sm font-medium hover:shadow-lg transition-all duration-300 transform hover:scale-105 whitespace-nowrap flex items-center gap-1 sm:gap-2"
+              style={{
+                background: '#25D366',
+                color: '#ffffff'
+              }}
             >
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
@@ -428,7 +438,11 @@ export default function Home() {
                   placeholder="Search products..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="text-gray-900 w-full pl-12 pr-12 py-3 rounded-full border-2 border-gray-200 focus:border-[#1a2d4a] focus:ring-2 focus:ring-[#1a2d4a]/20 transition-all outline-none shadow-sm bg-white"
+                  className="text-gray-900 w-full pl-12 pr-12 py-3 rounded-full border-2 transition-all outline-none shadow-sm bg-white"
+                  style={{
+                    borderColor: 'rgba(14,116,144,.18)',
+                    focusBorderColor: '#0ea5e9'
+                  }}
                 />
                 {searchQuery && (
                   <button
@@ -441,7 +455,7 @@ export default function Home() {
               </div>
             </motion.div>
 
-            {/* Filter Chips - Flex Wrap */}
+            {/* Filter Chips */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -452,9 +466,13 @@ export default function Home() {
                 <button
                   onClick={() => setSelectedFilter('All')}
                   className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 transform hover:scale-105 whitespace-nowrap ${selectedFilter === 'All'
-                    ? 'bg-[#1a2d4a] text-white shadow-sm'
-                    : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'
+                      ? 'text-white shadow-sm'
+                      : 'bg-white text-gray-700 hover:bg-gray-50 border'
                     }`}
+                  style={{
+                    background: selectedFilter === 'All' ? '#102a43' : 'white',
+                    borderColor: selectedFilter === 'All' ? 'transparent' : 'rgba(14,116,144,.18)'
+                  }}
                 >
                   <span className="mr-1.5">🎯</span>
                   All
@@ -464,9 +482,13 @@ export default function Home() {
                     key={filter}
                     onClick={() => setSelectedFilter(filter)}
                     className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 transform hover:scale-105 whitespace-nowrap ${selectedFilter === filter
-                      ? 'bg-[#1a2d4a] text-white shadow-sm'
-                      : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'
+                        ? 'text-white shadow-sm'
+                        : 'bg-white text-gray-700 hover:bg-gray-50 border'
                       }`}
+                    style={{
+                      background: selectedFilter === filter ? '#102a43' : 'white',
+                      borderColor: selectedFilter === filter ? 'transparent' : 'rgba(14,116,144,.18)'
+                    }}
                   >
                     <span className="mr-1.5">{getFilterIcon(filter)}</span>
                     {filter}
@@ -478,7 +500,7 @@ export default function Home() {
 
           {/* Desktop: Search beside filters */}
           <div className="hidden sm:flex sm:items-center sm:gap-4">
-            {/* Filter Chips - Flex Wrap */}
+            {/* Filter Chips */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -489,9 +511,13 @@ export default function Home() {
                 <button
                   onClick={() => setSelectedFilter('All')}
                   className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 transform hover:scale-105 whitespace-nowrap ${selectedFilter === 'All'
-                    ? 'bg-[#1a2d4a] text-white shadow-sm'
-                    : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'
+                      ? 'text-white shadow-sm'
+                      : 'bg-white text-gray-700 hover:bg-gray-50 border'
                     }`}
+                  style={{
+                    background: selectedFilter === 'All' ? '#102a43' : 'white',
+                    borderColor: selectedFilter === 'All' ? 'transparent' : 'rgba(14,116,144,.18)'
+                  }}
                 >
                   <span className="mr-1.5">🎯</span>
                   All
@@ -501,9 +527,13 @@ export default function Home() {
                     key={filter}
                     onClick={() => setSelectedFilter(filter)}
                     className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 transform hover:scale-105 whitespace-nowrap ${selectedFilter === filter
-                      ? 'bg-[#1a2d4a] text-white shadow-sm'
-                      : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'
+                        ? 'text-white shadow-sm'
+                        : 'bg-white text-gray-700 hover:bg-gray-50 border'
                       }`}
+                    style={{
+                      background: selectedFilter === filter ? '#102a43' : 'white',
+                      borderColor: selectedFilter === filter ? 'transparent' : 'rgba(14,116,144,.18)'
+                    }}
                   >
                     <span className="mr-1.5">{getFilterIcon(filter)}</span>
                     {filter}
@@ -526,7 +556,8 @@ export default function Home() {
                   placeholder="Search products..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="text-gray-900 w-full pl-9 pr-9 py-2 rounded-full border-2 border-gray-200 focus:border-[#1a2d4a] focus:ring-2 focus:ring-[#1a2d4a]/20 transition-all outline-none shadow-sm bg-white text-sm"
+                  className="text-gray-900 w-full pl-9 pr-9 py-2 rounded-full border-2 transition-all outline-none shadow-sm bg-white text-sm"
+                  style={{ borderColor: 'rgba(14,116,144,.18)' }}
                 />
                 {searchQuery && (
                   <button
@@ -543,15 +574,15 @@ export default function Home() {
 
         {/* Results Count */}
         <div className="flex justify-between items-center mb-4">
-          <p className="text-sm text-gray-600" style={{ fontFamily: "'Inter', sans-serif" }}>
-            Showing <span className="font-semibold text-gray-900">{filteredPapers.length}</span> products
+          <p className="text-sm" style={{ fontFamily: "'Inter', sans-serif", color: '#486986' }}>
+            Showing <span className="font-semibold" style={{ color: '#102a43' }}>{filteredPapers.length}</span> products
           </p>
-          <p className="text-sm text-gray-500" style={{ fontFamily: "'Inter', sans-serif" }}>
+          <p className="text-sm" style={{ fontFamily: "'Inter', sans-serif", color: '#486986' }}>
             Page {currentPage} of {totalPages}
           </p>
         </div>
 
-        {/* Products Grid - Reels Style 9:16 */}
+        {/* Products Grid */}
         {currentItems.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
             {currentItems.map((paper, index) => {
@@ -569,7 +600,7 @@ export default function Home() {
                   onMouseEnter={() => setHoveredCard(paper.id)}
                   onMouseLeave={() => setHoveredCard(null)}
                 >
-                  <div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100">
+                  <div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border" style={{ borderColor: 'rgba(14,116,144,.18)' }}>
                     {/* Video - 9:16 Aspect Ratio */}
                     <div className="relative aspect-[9/16] bg-gradient-to-br from-gray-900 to-gray-800 overflow-hidden">
                       <video
@@ -578,8 +609,7 @@ export default function Home() {
                         loop
                         muted
                         playsInline
-                        className={`w-full h-full object-cover transition-transform duration-700 ${isHovered ? 'scale-110' : 'scale-100'
-                          }`}
+                        className={`w-full h-full object-cover transition-transform duration-700 ${isHovered ? 'scale-110' : 'scale-100'}`}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
 
@@ -591,19 +621,17 @@ export default function Home() {
                       </div>
                     </div>
 
-                    {/* Content - Centered */}
+                    {/* Content */}
                     <div className="p-2.5 sm:p-3 text-center">
-                      {/* Title - Inter Font - Centered */}
                       <h3 className="text-[11px] sm:text-xs font-semibold text-gray-800 line-clamp-2 min-h-[30px] sm:min-h-[32px] leading-tight text-center" style={{ fontFamily: "'Inter', sans-serif" }}>
                         {paper.title}
                       </h3>
 
-                      {/* Size - Inter Font - Centered */}
                       <p className="text-[10px] sm:text-[11px] text-gray-600 mt-1 font-medium line-clamp-1 text-center" style={{ fontFamily: "'Inter', sans-serif" }}>
                         {paper.size}
                       </p>
 
-                      {/* Two Buttons Container */}
+                      {/* Two Buttons */}
                       <div className="flex flex-col gap-1.5 sm:gap-2 mt-2">
                         {/* Amazon Buy Button */}
                         <a
@@ -612,21 +640,20 @@ export default function Home() {
                           rel="noopener noreferrer"
                           className="block w-full"
                         >
-                          <div className="w-full bg-[#0a1628] rounded-xl border border-gray-700 px-2 sm:px-3 py-1.5 sm:py-2 flex items-center justify-center gap-1.5 sm:gap-2 overflow-hidden transition-all duration-300 hover:bg-[#111] hover:scale-[1.02] hover:shadow-lg">
-                            {/* Buy Text */}
+                          <div className="w-full rounded-xl border px-2 sm:px-3 py-1.5 sm:py-2 flex items-center justify-center overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-lg" style={{
+                            background: '#102a43',
+                            borderColor: 'rgba(14,116,144,.3)'
+                          }}>
                             <span className="text-white text-[6px] sm:text-[7px] md:text-[8px] lg:text-[9px] xl:text-[10px] font-semibold uppercase tracking-[0.06em] leading-none whitespace-nowrap">
                               BUY IT NOW AT
                             </span>
-
-                            {/* Amazon Logo */}
                             <img
                               src="/images/amazonlogo.png"
                               alt="Amazon"
                               loading="lazy"
-                              className="h-3 sm:h-4 md:h-5 w-auto flex-shrink-0 object-contain"
+                              className="h-4 sm:h-5 md:h-6 lg:h-7 w-auto flex-shrink-0 object-contain"
                               style={{
-                                filter:
-                                  "brightness(0) saturate(100%) invert(74%) sepia(93%) saturate(1873%) hue-rotate(357deg) brightness(101%) contrast(101%)",
+                                filter: "brightness(0) saturate(100%) invert(74%) sepia(93%) saturate(1873%) hue-rotate(357deg) brightness(101%) contrast(101%)",
                               }}
                             />
                           </div>
@@ -639,7 +666,10 @@ export default function Home() {
                           rel="noopener noreferrer"
                           className="block w-full"
                         >
-                          <div className="w-full bg-gradient-to-r from-[#FF6B35] to-[#FF4500] rounded-xl border border-[#FF6B35]/30 px-2 sm:px-3 py-1.5 sm:py-2 flex items-center justify-center gap-1.5 sm:gap-2 overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-[#FF6B35]/20">
+                          <div className="w-full rounded-xl border px-2 sm:px-3 py-1.5 sm:py-2 flex items-center justify-center gap-1.5 sm:gap-2 overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-lg" style={{
+                            background: 'linear-gradient(135deg, #0ea5e9, #0369a1)',
+                            borderColor: 'rgba(14,165,233,.3)'
+                          }}>
                             <ShoppingBag className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white" />
                             <span className="text-white text-[8px] sm:text-[9px] md:text-[10px] lg:text-[11px] xl:text-[12px] font-semibold uppercase tracking-[0.06em] leading-none whitespace-nowrap">
                               Shop Now
@@ -657,10 +687,10 @@ export default function Home() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-center py-20 bg-white rounded-2xl border border-gray-200/50"
+            className="text-center py-20 bg-white rounded-2xl border" style={{ borderColor: 'rgba(14,116,144,.18)' }}
           >
             <div className="text-6xl mb-4">🔍</div>
-            <h3 className="text-xl font-bold text-gray-800 mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>No products found</h3>
+            <h3 className="text-xl font-bold mb-2" style={{ fontFamily: "'Inter', sans-serif", color: '#102a43' }}>No products found</h3>
             <p className="text-gray-500" style={{ fontFamily: "'Inter', sans-serif" }}>
               Try adjusting your filters or search query
             </p>
@@ -678,9 +708,10 @@ export default function Home() {
             <button
               onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
               disabled={currentPage === 1}
-              className="p-2 rounded-full bg-white border border-gray-200 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm"
+              className="p-2 rounded-full bg-white border hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm"
+              style={{ borderColor: 'rgba(14,116,144,.18)' }}
             >
-              <ChevronLeft className="w-5 h-5 text-gray-600" />
+              <ChevronLeft className="w-5 h-5" style={{ color: '#486986' }} />
             </button>
 
             <div className="flex gap-1.5">
@@ -700,9 +731,13 @@ export default function Home() {
                     key={pageNum}
                     onClick={() => setCurrentPage(pageNum)}
                     className={`w-8 h-8 rounded-full text-sm font-medium transition-all ${currentPage === pageNum
-                      ? 'bg-[#1a2d4a] text-white shadow-sm'
-                      : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
+                        ? 'text-white shadow-sm'
+                        : 'bg-white border text-gray-600 hover:bg-gray-50'
                       }`}
+                    style={{
+                      background: currentPage === pageNum ? '#102a43' : 'white',
+                      borderColor: currentPage === pageNum ? 'transparent' : 'rgba(14,116,144,.18)'
+                    }}
                   >
                     {pageNum}
                   </button>
@@ -713,25 +748,137 @@ export default function Home() {
             <button
               onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
               disabled={currentPage === totalPages}
-              className="p-2 rounded-full bg-white border border-gray-200 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm"
+              className="p-2 rounded-full bg-white border hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm"
+              style={{ borderColor: 'rgba(14,116,144,.18)' }}
             >
-              <ChevronRight className="w-5 h-5 text-gray-600" />
+              <ChevronRight className="w-5 h-5" style={{ color: '#486986' }} />
             </button>
           </motion.div>
         )}
       </main>
 
-      {/* Footer */}
-      <footer className="bg-[#0a1628] border-t border-[#1a2d4a] mt-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="text-center text-sm text-[#9fb3c8]" style={{ fontFamily: "'Inter', sans-serif" }}>
-            © 2026 Roll Paper. All rights reserved.
+      {/* Footer - SEZNIK Support Page Style */}
+      <footer className="border-t mt-8" style={{
+        background: 'linear-gradient(180deg, rgba(255,255,255,.94), rgba(240,249,255,.74))',
+        borderColor: 'rgba(14,116,144,.18)'
+      }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {/* Footer Content - 3 Column Layout */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            {/* Column 1: Brand */}
+            <div>
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm flex-shrink-0 border" style={{ borderColor: 'rgba(125,211,252,.50)' }}>
+                  <img
+                    src="/images/sezniklogo.avif"
+                    alt="Company Logo"
+                    className="w-10 h-10 object-contain"
+                  />
+                </div>
+                <div>
+                  <h3 className="font-bold" style={{ fontFamily: "'Inter', sans-serif", color: '#102a43' }}>
+                    Roll Papers
+                  </h3>
+                  <p className="text-xs" style={{ fontFamily: "'Inter', sans-serif", color: '#486986' }}>
+                    Premium Label Solutions
+                  </p>
+                </div>
+              </div>
+              <p className="text-sm" style={{ fontFamily: "'Inter', sans-serif", color: '#486986', lineHeight: '1.6' }}>
+                Your trusted source for high-quality thermal roll papers and label solutions for all printer models.
+              </p>
+            </div>
+
+            {/* Column 2: Quick Links */}
+            <div>
+              <h4 className="text-sm font-semibold mb-4" style={{ fontFamily: "'Inter', sans-serif", color: '#102a43' }}>
+                Quick Links
+              </h4>
+              <ul className="space-y-2 text-sm" style={{ fontFamily: "'Inter', sans-serif" }}>
+                <li>
+                  <a href="#" className="hover:underline" style={{ color: '#486986' }}>
+                    All Products
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:underline" style={{ color: '#486986' }}>
+                    New Arrivals
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:underline" style={{ color: '#486986' }}>
+                    Best Sellers
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:underline" style={{ color: '#486986' }}>
+                    Special Offers
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 3: Contact */}
+            <div>
+              <h4 className="text-sm font-semibold mb-4" style={{ fontFamily: "'Inter', sans-serif", color: '#102a43' }}>
+                Contact Us
+              </h4>
+              <ul className="space-y-3 text-sm" style={{ fontFamily: "'Inter', sans-serif" }}>
+                <li>
+                  <a
+                    href="tel:+918237869618"
+                    className="flex items-center gap-2 hover:underline"
+                    style={{ color: '#486986' }}
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ color: '#0369a1' }}>
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a2 2 0 011.824 1.18l.9 1.98a2 2 0 01-.586 2.416l-1.4 1.4a16 16 0 006.4 6.4l1.4-1.4a2 2 0 012.416-.586l1.98.9A2 2 0 0121 17.72V21a2 2 0 01-2 2 19 19 0 01-19-19z" />
+                    </svg>
+                    Call: 8237869618
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://wa.me/918237869618"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 hover:underline"
+                    style={{ color: '#486986' }}
+                  >
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" style={{ color: '#25D366' }}>
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                    </svg>
+                    WhatsApp: 8237869618
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:support@seznik.in"
+                    className="flex items-center gap-2 hover:underline"
+                    style={{ color: '#486986' }}
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ color: '#0369a1' }}>
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    Email: support@seznik.in
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Divider */}
+          <div className="border-t pt-6" style={{ borderColor: 'rgba(14,116,144,.12)' }}>
+            <div className="text-center text-xs" style={{ fontFamily: "'Inter', sans-serif", color: '#486986', lineHeight: '1.8' }}>
+              <p>© 2026 Roll Papers. All rights reserved.</p>
+              <p className="mt-1" style={{ opacity: 0.7 }}>
+                Premium quality thermal roll papers for all your printing needs.
+              </p>
+            </div>
           </div>
         </div>
       </footer>
 
       <style jsx>{`
-        /* Hide scrollbar for all devices */
         .hide-scrollbar::-webkit-scrollbar {
           display: none;
         }
@@ -749,11 +896,15 @@ export default function Home() {
           }
         }
 
-        /* Inter Font - Professional & Clean */
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
         
         * {
           font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* Footer link hover */
+        footer a:hover {
+          color: #0ea5e9 !important;
         }
       `}</style>
     </div>
