@@ -3,8 +3,9 @@
 // pages/index.js
 import { useState, useEffect, useRef } from 'react';
 import Head from 'next/head';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Search, X, ChevronUp } from 'lucide-react';
 
 // --- Data ---
 const filters = ['JOSH', 'TEJ', 'Dev', 'Shakti', 'Tejas', 'Rudra'];
@@ -15,6 +16,7 @@ const printerData = {
     id: 'josh',
     name: 'JOSH',
     color: 'from-navy-700 to-navy-900',
+    icon: '/icons/josh.png',
     supportedRolls: [
       { id: '50x25-1250', label: '50mm x 25mm - 1250 Labels', link: 'https://amzn.in/d/045rqAgW' },
       { id: '25x15-2500', label: 'Waterproof 25mm x 15mm - 2500 Labels', link: 'https://amzn.in/d/00Yi9C8X' },
@@ -57,6 +59,7 @@ const printerData = {
     id: 'tej',
     name: 'TEJ',
     color: 'from-navy-700 to-navy-800',
+    icon: '/icons/tej.png',
     supportedRolls: [
       { id: '50x25-1250', label: '50mm x 25mm - 1250 Labels', link: 'https://amzn.in/d/045rqAgW' },
       { id: '25x15-2500', label: 'Waterproof 25mm x 15mm - 2500 Labels', link: 'https://amzn.in/d/00Yi9C8X' },
@@ -99,6 +102,7 @@ const printerData = {
     id: 'dev',
     name: 'Dev',
     color: 'from-navy-800 to-navy-900',
+    icon: '/icons/dev.png',
     supportedRolls: [
       { id: '50x25-1250', label: '50mm x 25mm - 1250 Labels', link: 'https://amzn.in/d/045rqAgW' },
       { id: '25x15-2500', label: 'Waterproof 25mm x 15mm - 2500 Labels', link: 'https://amzn.in/d/00Yi9C8X' },
@@ -141,6 +145,7 @@ const printerData = {
     id: 'shakti',
     name: 'Shakti',
     color: 'from-navy-700 to-navy-800',
+    icon: '/icons/shakti.png',
     supportedRolls: [
       { id: '50x25-1250', label: '50mm x 25mm - 1250 Labels', link: 'https://amzn.in/d/045rqAgW' },
       { id: '25x15-2500', label: 'Waterproof 25mm x 15mm - 2500 Labels', link: 'https://amzn.in/d/00Yi9C8X' },
@@ -184,6 +189,7 @@ const printerData = {
     id: 'tejas',
     name: 'Tejas',
     color: 'from-navy-800 to-navy-900',
+    icon: '/icons/tejas.png',
     supportedRolls: [
       { id: '50x25-1250', label: '50mm x 25mm - 1250 Labels', link: 'https://amzn.in/d/045rqAgW' },
       { id: '25x15-2500', label: 'Waterproof 25mm x 15mm - 2500 Labels', link: 'https://amzn.in/d/00Yi9C8X' },
@@ -227,6 +233,7 @@ const printerData = {
     id: 'rudra',
     name: 'Rudra',
     color: 'from-navy-900 to-navy-950',
+    icon: '/icons/rudra.png',
     supportedRolls: [
       { id: '50x25-1250', label: '50mm x 25mm - 1250 Labels', link: 'https://amzn.in/d/045rqAgW' },
       { id: '25x15-2500', label: 'Waterproof 25mm x 15mm - 2500 Labels', link: 'https://amzn.in/d/00Yi9C8X' },
@@ -295,13 +302,88 @@ const generateProducts = () => {
 
 const rollPapers = generateProducts();
 
+// Filter button with 3D icon - LARGER ICONS
+const FilterButton = ({ filter, isSelected, onClick, iconPath }) => {
+  return (
+    <button
+      onClick={onClick}
+      className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 transform hover:scale-105 whitespace-nowrap flex items-center gap-2 ${
+        isSelected ? 'text-white shadow-sm' : 'bg-white text-gray-700 hover:bg-gray-50 border'
+      }`}
+      style={{
+        background: isSelected ? '#102a43' : 'white',
+        borderColor: isSelected ? 'transparent' : 'rgba(14,116,144,.18)'
+      }}
+    >
+      {filter === 'All' ? (
+        <span className="text-lg">🎯</span>
+      ) : (
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden flex-shrink-0 bg-white/20 p-0.5">
+          <Image
+            src={iconPath}
+            alt={filter}
+            width={40}
+            height={40}
+            className="w-full h-full object-contain"
+          />
+        </div>
+      )}
+      <span>{filter === 'All' ? 'All' : filter}</span>
+    </button>
+  );
+};
+
+// Scroll to top component
+const ScrollToTop = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const toggleVisibility = () => {
+      if (window.pageYOffset > 300) {
+        setIsVisible(true);
+      } else {
+        setIsVisible(false);
+      }
+    };
+
+    window.addEventListener('scroll', toggleVisibility);
+    return () => window.removeEventListener('scroll', toggleVisibility);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  };
+
+  return (
+    <>
+      {isVisible && (
+        <motion.button
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.8 }}
+          onClick={scrollToTop}
+          className="fixed bottom-8 right-8 z-50 p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl"
+          style={{
+            background: 'linear-gradient(135deg, #0ea5e9, #0369a1)',
+            color: 'white',
+            border: '1px solid rgba(255,255,255,0.2)',
+          }}
+          aria-label="Scroll to top"
+        >
+          <ChevronUp className="w-6 h-6" />
+        </motion.button>
+      )}
+    </>
+  );
+};
+
 export default function Home() {
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage] = useState(8);
   const [hoveredCard, setHoveredCard] = useState(null);
-  const filterContainerRef = useRef(null);
 
   // Get filtered products
   const getFilteredPapers = () => {
@@ -324,17 +406,6 @@ export default function Home() {
 
   const filteredPapers = getFilteredPapers();
 
-  // Pagination
-  const totalPages = Math.ceil(filteredPapers.length / itemsPerPage);
-  const indexOfLastItem = currentPage * itemsPerPage;
-  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentItems = filteredPapers.slice(indexOfFirstItem, indexOfLastItem);
-
-  // Reset page when filters change
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [selectedFilter, searchQuery]);
-
   const getSizeColor = (sizeId) => {
     const colorMap = {
       'yellow-50x50-150': 'bg-yellow-400',
@@ -351,19 +422,6 @@ export default function Home() {
     return colorMap[sizeId] || 'bg-gray-400';
   };
 
-  const getFilterIcon = (filter) => {
-    const icons = {
-      'All': '🎯',
-      'JOSH': '🖨️',
-      'TEJ': '🖨️',
-      'Dev': '🖨️',
-      'Shakti': '🖨️',
-      'Tejas': '🖨️',
-      'Rudra': '🖨️'
-    };
-    return icons[filter] || '📄';
-  };
-
   return (
     <div className="min-h-screen" style={{ 
       background: 'radial-gradient(1000px 420px at 110% -10%, rgba(186,230,253,.52), transparent 60%), radial-gradient(900px 420px at -10% -10%, rgba(224,242,254,.86), transparent 62%), linear-gradient(180deg, #f6fdff, #eaf8ff 55%, #d8f0fb)',
@@ -375,6 +433,9 @@ export default function Home() {
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
+
+      {/* Scroll to Top Button */}
+      <ScrollToTop />
 
       {/* Header - Light blue business theme */}
       <header className="border-b sticky top-0 z-50" style={{ 
@@ -452,7 +513,7 @@ export default function Home() {
               </div>
             </motion.div>
 
-            {/* Filter Chips */}
+            {/* Filter Chips with 3D Icons - LARGER */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -460,38 +521,19 @@ export default function Home() {
               className="relative"
             >
               <div className="flex flex-wrap gap-2 py-2 px-1">
-                <button
+                <FilterButton
+                  filter="All"
+                  isSelected={selectedFilter === 'All'}
                   onClick={() => setSelectedFilter('All')}
-                  className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 transform hover:scale-105 whitespace-nowrap ${
-                    selectedFilter === 'All'
-                      ? 'text-white shadow-sm'
-                      : 'bg-white text-gray-700 hover:bg-gray-50 border'
-                  }`}
-                  style={{
-                    background: selectedFilter === 'All' ? '#102a43' : 'white',
-                    borderColor: selectedFilter === 'All' ? 'transparent' : 'rgba(14,116,144,.18)'
-                  }}
-                >
-                  <span className="mr-1.5">🎯</span>
-                  All
-                </button>
+                />
                 {filters.map((filter) => (
-                  <button
+                  <FilterButton
                     key={filter}
+                    filter={filter}
+                    isSelected={selectedFilter === filter}
                     onClick={() => setSelectedFilter(filter)}
-                    className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 transform hover:scale-105 whitespace-nowrap ${
-                      selectedFilter === filter
-                        ? 'text-white shadow-sm'
-                        : 'bg-white text-gray-700 hover:bg-gray-50 border'
-                    }`}
-                    style={{
-                      background: selectedFilter === filter ? '#102a43' : 'white',
-                      borderColor: selectedFilter === filter ? 'transparent' : 'rgba(14,116,144,.18)'
-                    }}
-                  >
-                    <span className="mr-1.5">{getFilterIcon(filter)}</span>
-                    {filter}
-                  </button>
+                    iconPath={printerData[filter]?.icon}
+                  />
                 ))}
               </div>
             </motion.div>
@@ -499,7 +541,7 @@ export default function Home() {
 
           {/* Desktop: Search beside filters */}
           <div className="hidden sm:flex sm:items-center sm:gap-4">
-            {/* Filter Chips */}
+            {/* Filter Chips with 3D Icons - LARGER */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -507,38 +549,19 @@ export default function Home() {
               className="flex-1"
             >
               <div className="flex flex-wrap gap-2 py-2">
-                <button
+                <FilterButton
+                  filter="All"
+                  isSelected={selectedFilter === 'All'}
                   onClick={() => setSelectedFilter('All')}
-                  className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 transform hover:scale-105 whitespace-nowrap ${
-                    selectedFilter === 'All'
-                      ? 'text-white shadow-sm'
-                      : 'bg-white text-gray-700 hover:bg-gray-50 border'
-                  }`}
-                  style={{
-                    background: selectedFilter === 'All' ? '#102a43' : 'white',
-                    borderColor: selectedFilter === 'All' ? 'transparent' : 'rgba(14,116,144,.18)'
-                  }}
-                >
-                  <span className="mr-1.5">🎯</span>
-                  All
-                </button>
+                />
                 {filters.map((filter) => (
-                  <button
+                  <FilterButton
                     key={filter}
+                    filter={filter}
+                    isSelected={selectedFilter === filter}
                     onClick={() => setSelectedFilter(filter)}
-                    className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 transform hover:scale-105 whitespace-nowrap ${
-                      selectedFilter === filter
-                        ? 'text-white shadow-sm'
-                        : 'bg-white text-gray-700 hover:bg-gray-50 border'
-                    }`}
-                    style={{
-                      background: selectedFilter === filter ? '#102a43' : 'white',
-                      borderColor: selectedFilter === filter ? 'transparent' : 'rgba(14,116,144,.18)'
-                    }}
-                  >
-                    <span className="mr-1.5">{getFilterIcon(filter)}</span>
-                    {filter}
-                  </button>
+                    iconPath={printerData[filter]?.icon}
+                  />
                 ))}
               </div>
             </motion.div>
@@ -578,15 +601,12 @@ export default function Home() {
           <p className="text-sm" style={{ fontFamily: "'Inter', sans-serif", color: '#486986' }}>
             Showing <span className="font-semibold" style={{ color: '#102a43' }}>{filteredPapers.length}</span> products
           </p>
-          <p className="text-sm" style={{ fontFamily: "'Inter', sans-serif", color: '#486986' }}>
-            Page {currentPage} of {totalPages}
-          </p>
         </div>
 
         {/* Products Grid - Reels Style 9:16 */}
-        {currentItems.length > 0 ? (
+        {filteredPapers.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
-            {currentItems.map((paper, index) => {
+            {filteredPapers.map((paper, index) => {
               const printerDataItem = Object.values(printerData).find(p => p.name === paper.printerName);
               const isHovered = hoveredCard === paper.id;
               const colorClass = getSizeColor(paper.sizeId);
@@ -626,35 +646,32 @@ export default function Home() {
 
                     {/* Content - Centered */}
                     <div className="p-2.5 sm:p-3 text-center">
-                      {/* Title - Inter Font - Centered */}
+                      {/* Title - Inter Font - Centered - No subtitle */}
                       <h3 className="text-[11px] sm:text-xs font-semibold text-gray-800 line-clamp-2 min-h-[30px] sm:min-h-[32px] leading-tight text-center" style={{ fontFamily: "'Inter', sans-serif" }}>
                         {paper.title}
                       </h3>
 
-                      {/* Size - Inter Font - Centered */}
-                      <p className="text-[10px] sm:text-[11px] text-gray-600 mt-1 font-medium line-clamp-1 text-center" style={{ fontFamily: "'Inter', sans-serif" }}>
-                        {paper.size}
-                      </p>
-
-                      {/* Amazon Buy Button */}
+                      {/* Amazon Buy Button - No space between title and button */}
                       <a
                         href={paper.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block w-full mt-2"
+                        className="block w-full"
                       >
-                        <div className="w-full rounded-xl border px-2 sm:px-3 py-1.5 sm:py-2 flex items-center justify-center overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-lg" style={{
+                        <div className="w-full rounded-xl border px-2 sm:px-3 py-1.5 sm:py-2 md:py-5 flex items-center justify-center overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-lg" style={{
                           background: '#102a43',
-                          borderColor: 'rgba(14,116,144,.3)'
+                          borderColor: 'rgba(14,116,144,.3)',
+                          minHeight: '32px',
+                          height: '32px'
                         }}>
-                          <span className="text-white text-[7px] sm:text-[8px] md:text-[10px] lg:text-[11px] xl:text-[12px] font-semibold uppercase tracking-[0.06em] leading-none whitespace-nowrap">
+                          <span className="text-white text-[7px] sm:text-[7px] md:text-[12px] font-semibold uppercase tracking-[0.06em] leading-none whitespace-nowrap">
                             BUY IT NOW AT
                           </span>
                           <img
                             src="/images/amazonlogo.png"
                             alt="Amazon"
                             loading="lazy"
-                            className="h-4 sm:h-5 md:h-6 lg:h-7 w-auto flex-shrink-0 object-contain"
+                            className="h-4.5 sm:h-4.5 md:h-6.5 w-auto flex-shrink-0 object-contain ml-0.5"
                             style={{
                               filter: "brightness(0) saturate(100%) invert(74%) sepia(93%) saturate(1873%) hue-rotate(357deg) brightness(101%) contrast(101%)",
                             }}
@@ -678,66 +695,6 @@ export default function Home() {
             <p className="text-gray-500" style={{ fontFamily: "'Inter', sans-serif" }}>
               Try adjusting your filters or search query
             </p>
-          </motion.div>
-        )}
-
-        {/* Pagination */}
-        {totalPages > 1 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4, delay: 0.3 }}
-            className="flex justify-center items-center gap-2 mt-8"
-          >
-            <button
-              onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-              disabled={currentPage === 1}
-              className="p-2 rounded-full bg-white border hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm"
-              style={{ borderColor: 'rgba(14,116,144,.18)' }}
-            >
-              <ChevronLeft className="w-5 h-5" style={{ color: '#486986' }} />
-            </button>
-
-            <div className="flex gap-1.5">
-              {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
-                let pageNum;
-                if (totalPages <= 5) {
-                  pageNum = i + 1;
-                } else if (currentPage <= 3) {
-                  pageNum = i + 1;
-                } else if (currentPage >= totalPages - 2) {
-                  pageNum = totalPages - 4 + i;
-                } else {
-                  pageNum = currentPage - 2 + i;
-                }
-                return (
-                  <button
-                    key={pageNum}
-                    onClick={() => setCurrentPage(pageNum)}
-                    className={`w-8 h-8 rounded-full text-sm font-medium transition-all ${
-                      currentPage === pageNum
-                        ? 'text-white shadow-sm'
-                        : 'bg-white border text-gray-600 hover:bg-gray-50'
-                    }`}
-                    style={{
-                      background: currentPage === pageNum ? '#102a43' : 'white',
-                      borderColor: currentPage === pageNum ? 'transparent' : 'rgba(14,116,144,.18)'
-                    }}
-                  >
-                    {pageNum}
-                  </button>
-                );
-              })}
-            </div>
-
-            <button
-              onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-              disabled={currentPage === totalPages}
-              className="p-2 rounded-full bg-white border hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm"
-              style={{ borderColor: 'rgba(14,116,144,.18)' }}
-            >
-              <ChevronRight className="w-5 h-5" style={{ color: '#486986' }} />
-            </button>
           </motion.div>
         )}
       </main>
@@ -892,6 +849,11 @@ export default function Home() {
         /* Footer link hover */
         footer a:hover {
           color: #0ea5e9 !important;
+        }
+
+        input:focus {
+          border-color: #0ea5e9 !important;
+          box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1) !important;
         }
       `}</style>
     </div>
